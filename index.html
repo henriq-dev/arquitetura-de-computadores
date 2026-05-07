@@ -1,0 +1,482 @@
+<!-- =========================================================
+Projeto: Página Educacional - Arquitetura de Computadores
+Autor: Henrique Ribeiro
+Descrição:
+Página responsiva sobre os principais conceitos de
+Arquitetura de Computadores.
+Tecnologias:
+- HTML5 Semântico
+- CSS3 Moderno
+========================================================= -->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Arquitetura de Computadores</title>
+
+  <!-- Fonte -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <style>
+
+    /* =========================
+       RESET
+    ========================== */
+
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html{
+      scroll-behavior: smooth;
+    }
+
+    body{
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      line-height: 1.6;
+    }
+
+    a{
+      text-decoration: none;
+    }
+
+    img{
+      max-width: 100%;
+      display: block;
+    }
+
+    /* =========================
+       HEADER
+    ========================== */
+
+    header{
+      min-height: 100vh;
+      background:
+      linear-gradient(rgba(15,23,42,0.85),
+      rgba(15,23,42,0.90)),
+      url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1400&auto=format&fit=crop')
+      center/cover no-repeat;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero{
+      max-width: 900px;
+    }
+
+    .hero span{
+      color: #38bdf8;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .hero h1{
+      font-size: 4rem;
+      margin: 1rem 0;
+    }
+
+    .hero p{
+      font-size: 1.2rem;
+      color: #cbd5e1;
+      margin-bottom: 2rem;
+    }
+
+    .btn{
+      display: inline-block;
+      background: #38bdf8;
+      color: #0f172a;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover{
+      background: #0ea5e9;
+      transform: translateY(-3px);
+    }
+
+    /* =========================
+       CONTAINER
+    ========================== */
+
+    .container{
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    section{
+      padding: 80px 0;
+    }
+
+    .section-title{
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2{
+      font-size: 2.5rem;
+      color: #38bdf8;
+      margin-bottom: 10px;
+    }
+
+    .section-title p{
+      color: #94a3b8;
+    }
+
+    /* =========================
+       CARDS
+    ========================== */
+
+    .grid{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .card{
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: 0.3s;
+    }
+
+    .card:hover{
+      transform: translateY(-8px);
+      border-color: #38bdf8;
+    }
+
+    .card h3{
+      color: #38bdf8;
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+    }
+
+    .card p{
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    /* =========================
+       DESTAQUE
+    ========================== */
+
+    .highlight{
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      border-radius: 20px;
+      padding: 50px;
+      text-align: center;
+    }
+
+    .highlight h2{
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+
+    .highlight p{
+      max-width: 800px;
+      margin: auto;
+      color: #e2e8f0;
+    }
+
+    /* =========================
+       FOOTER
+    ========================== */
+
+    footer{
+      background: #020617;
+      padding: 30px;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    footer p{
+      color: #94a3b8;
+    }
+
+    /* =========================
+       RESPONSIVIDADE
+    ========================== */
+
+    @media(max-width: 768px){
+
+      .hero h1{
+        font-size: 2.5rem;
+      }
+
+      .hero p{
+        font-size: 1rem;
+      }
+
+      .section-title h2{
+        font-size: 2rem;
+      }
+
+      .highlight{
+        padding: 30px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- =====================================================
+       HERO SECTION
+  ====================================================== -->
+
+  <header>
+
+    <div class="hero">
+
+      <span>CURSO TÉCNICO EM INFORMÁTICA</span>
+
+      <h1>
+        Principais Conceitos Sobre
+        Arquitetura de Computadores
+      </h1>
+
+      <p>
+        Entenda como os computadores funcionam internamente,
+        conhecendo seus componentes, organização e processamento
+        de dados.
+      </p>
+
+      <a href="#conteudo" class="btn">
+        Explorar Conteúdo
+      </a>
+
+    </div>
+
+  </header>
+
+  <!-- =====================================================
+       CONTEÚDO PRINCIPAL
+  ====================================================== -->
+
+  <main id="conteudo">
+
+    <!-- =====================
+         INTRODUÇÃO
+    ====================== -->
+
+    <section>
+
+      <div class="container">
+
+        <div class="section-title">
+          <h2>O Que é Arquitetura de Computadores?</h2>
+
+          <p>
+            Área da computação responsável pela estrutura,
+            funcionamento e organização dos computadores.
+          </p>
+        </div>
+
+        <div class="highlight">
+
+          <h2>Arquitetura + Organização + Hardware</h2>
+
+          <p>
+            A arquitetura de computadores define como os componentes
+            trabalham juntos para executar instruções, processar dados
+            e permitir o funcionamento dos sistemas computacionais
+            modernos.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =====================
+         PRINCIPAIS CONCEITOS
+    ====================== -->
+
+    <section>
+
+      <div class="container">
+
+        <div class="section-title">
+          <h2>Principais Conceitos</h2>
+
+          <p>
+            Componentes essenciais presentes em um sistema computacional.
+          </p>
+        </div>
+
+        <div class="grid">
+
+          <!-- CARD -->
+          <article class="card">
+
+            <h3>CPU - Processador</h3>
+
+            <p>
+              Considerado o cérebro do computador. Responsável
+              pela execução de instruções, cálculos lógicos
+              e processamento de dados.
+            </p>
+
+          </article>
+
+          <!-- CARD -->
+          <article class="card">
+
+            <h3>Memória RAM</h3>
+
+            <p>
+              Memória temporária utilizada para armazenar dados
+              e programas em execução. Quanto maior a RAM,
+              maior a capacidade multitarefa.
+            </p>
+
+          </article>
+
+          <!-- CARD -->
+          <article class="card">
+
+            <h3>Armazenamento</h3>
+
+            <p>
+              Responsável por guardar arquivos e sistemas.
+              Pode ser HD ou SSD, sendo o SSD mais rápido
+              e eficiente.
+            </p>
+
+          </article>
+
+          <!-- CARD -->
+          <article class="card">
+
+            <h3>Placa-Mãe</h3>
+
+            <p>
+              Componente principal que conecta todos os dispositivos
+              do computador, permitindo comunicação entre eles.
+            </p>
+
+          </article>
+
+          <!-- CARD -->
+          <article class="card">
+
+            <h3>Barramentos</h3>
+
+            <p>
+              Canais responsáveis pela transferência de dados
+              entre processador, memória e periféricos.
+            </p>
+
+          </article>
+
+          <!-- CARD -->
+          <article class="card">
+
+            <h3>Dispositivos de Entrada e Saída</h3>
+
+            <p>
+              Equipamentos que permitem interação com o sistema,
+              como teclado, mouse, monitor e impressora.
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =====================
+         MODELOS
+    ====================== -->
+
+    <section>
+
+      <div class="container">
+
+        <div class="section-title">
+
+          <h2>Modelo de Von Neumann</h2>
+
+          <p>
+            Base da maioria dos computadores modernos.
+          </p>
+
+        </div>
+
+        <div class="grid">
+
+          <article class="card">
+
+            <h3>Memória Compartilhada</h3>
+
+            <p>
+              Dados e instruções utilizam a mesma memória,
+              facilitando o processamento computacional.
+            </p>
+
+          </article>
+
+          <article class="card">
+
+            <h3>Execução Sequencial</h3>
+
+            <p>
+              O processador executa instruções uma após a outra,
+              seguindo um fluxo lógico.
+            </p>
+
+          </article>
+
+          <article class="card">
+
+            <h3>Controle Central</h3>
+
+            <p>
+              A unidade de controle coordena todas as operações
+              internas do computador.
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+
+  <footer>
+
+    <p>
+      Projeto Educacional • Curso Técnico em Informática
+    </p>
+
+  </footer>
+
+</body>
+</html>
