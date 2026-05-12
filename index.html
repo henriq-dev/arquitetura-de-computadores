@@ -1,474 +1,910 @@
-<!-- =========================================================
-Projeto: Página Educacional - Arquitetura de Computadores
-Autor: Henrique Ribeiro
-Descrição:
-Página responsiva sobre os principais conceitos de
-Arquitetura de Computadores.
-Tecnologias:
-- HTML5 Semântico
-- CSS3 Moderno
-========================================================= -->
+# Site Educativo — Arquitetura de Computadores
 
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Arquitetura de Computadores</title>
 
-  <!-- Fonte -->
+  <!-- SEO -->
+  <meta
+    name="description"
+    content="Site educativo sobre Arquitetura de Computadores para cursos técnicos de informática."
+  >
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  >
+
   <style>
 
-    /* =========================
+    /* =====================================
        RESET
-    ========================== */
+    ====================================== */
 
     *{
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
     }
 
     html{
-      scroll-behavior: smooth;
+      scroll-behavior:smooth;
+    }
+
+    :root{
+
+      --bg:#0f172a;
+      --bg-secondary:#111827;
+      --card:rgba(255,255,255,0.08);
+      --border:rgba(255,255,255,0.10);
+
+      --text:#f8fafc;
+      --text-secondary:#cbd5e1;
+
+      --primary:#38bdf8;
+      --secondary:#2563eb;
+
+      --shadow:0 8px 30px rgba(0,0,0,0.25);
+
+    }
+
+    body.light-mode{
+
+      --bg:#f1f5f9;
+      --bg-secondary:#ffffff;
+      --card:rgba(255,255,255,0.80);
+      --border:rgba(0,0,0,0.08);
+
+      --text:#0f172a;
+      --text-secondary:#475569;
+
+      --primary:#0284c7;
+      --secondary:#2563eb;
+
     }
 
     body{
-      font-family: Arial, Helvetica, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      line-height: 1.6;
+
+      font-family:'Poppins', sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      transition:0.4s ease;
+      overflow-x:hidden;
+
     }
 
     a{
-      text-decoration: none;
+      text-decoration:none;
+      color:inherit;
     }
 
-    img{
-      max-width: 100%;
-      display: block;
+    ul{
+      list-style:none;
     }
-
-    /* =========================
-       HEADER
-    ========================== */
-
-    header{
-      min-height: 100vh;
-      background:
-      linear-gradient(rgba(15,23,42,0.85),
-      rgba(15,23,42,0.90)),
-      url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1400&auto=format&fit=crop')
-      center/cover no-repeat;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 2rem;
-    }
-
-    .hero{
-      max-width: 900px;
-    }
-
-    .hero span{
-      color: #38bdf8;
-      font-weight: bold;
-      letter-spacing: 2px;
-    }
-
-    .hero h1{
-      font-size: 4rem;
-      margin: 1rem 0;
-    }
-
-    .hero p{
-      font-size: 1.2rem;
-      color: #cbd5e1;
-      margin-bottom: 2rem;
-    }
-
-    .btn{
-      display: inline-block;
-      background: #38bdf8;
-      color: #0f172a;
-      padding: 14px 28px;
-      border-radius: 10px;
-      font-weight: bold;
-      transition: 0.3s;
-    }
-
-    .btn:hover{
-      background: #0ea5e9;
-      transform: translateY(-3px);
-    }
-
-    /* =========================
-       CONTAINER
-    ========================== */
 
     .container{
-      width: 90%;
-      max-width: 1200px;
-      margin: auto;
+      width:90%;
+      max-width:1200px;
+      margin:auto;
     }
 
     section{
-      padding: 80px 0;
+      padding:100px 0;
     }
 
     .section-title{
-      text-align: center;
-      margin-bottom: 50px;
+      text-align:center;
+      margin-bottom:60px;
     }
 
     .section-title h2{
-      font-size: 2.5rem;
-      color: #38bdf8;
-      margin-bottom: 10px;
+      font-size:2.5rem;
+      color:var(--primary);
+      margin-bottom:10px;
     }
 
     .section-title p{
-      color: #94a3b8;
+      color:var(--text-secondary);
     }
 
-    /* =========================
+    /* =====================================
+       NAVBAR
+    ====================================== */
+
+    .navbar{
+
+      position:fixed;
+      width:100%;
+      top:0;
+      z-index:999;
+
+      backdrop-filter:blur(12px);
+      background:rgba(15,23,42,0.65);
+
+      border-bottom:1px solid rgba(255,255,255,0.08);
+
+    }
+
+    body.light-mode .navbar{
+      background:rgba(255,255,255,0.70);
+    }
+
+    .nav-content{
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      padding:18px 0;
+
+    }
+
+    .logo{
+      color:var(--primary);
+      font-weight:700;
+      font-size:1.2rem;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:25px;
+    }
+
+    .nav-links a{
+      color:var(--text-secondary);
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:var(--primary);
+    }
+
+    .menu-toggle{
+      display:none;
+      font-size:1.5rem;
+      cursor:pointer;
+    }
+
+    .theme-btn{
+
+      width:42px;
+      height:42px;
+
+      border:none;
+      border-radius:50%;
+
+      background:linear-gradient(
+      135deg,
+      var(--primary),
+      var(--secondary));
+
+      color:white;
+      cursor:pointer;
+
+    }
+
+    /* =====================================
+       HERO
+    ====================================== */
+
+    .hero{
+
+      min-height:100vh;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      text-align:center;
+
+      padding:120px 20px;
+
+      background:
+      linear-gradient(rgba(15,23,42,0.88),
+      rgba(15,23,42,0.92)),
+      url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600&auto=format&fit=crop') center/cover;
+
+    }
+
+    body.light-mode .hero{
+
+      background:
+      linear-gradient(rgba(255,255,255,0.85),
+      rgba(255,255,255,0.90)),
+      url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600&auto=format&fit=crop') center/cover;
+
+    }
+
+    .hero-content{
+      max-width:900px;
+      animation:fadeUp 1s ease;
+    }
+
+    .hero span{
+      color:var(--primary);
+      text-transform:uppercase;
+      letter-spacing:2px;
+      font-weight:600;
+    }
+
+    .hero h1{
+      font-size:4rem;
+      margin:20px 0;
+      line-height:1.2;
+    }
+
+    .hero p{
+      color:var(--text-secondary);
+      margin-bottom:35px;
+      font-size:1.1rem;
+    }
+
+    .btn{
+
+      display:inline-block;
+
+      padding:15px 30px;
+
+      border-radius:12px;
+
+      background:linear-gradient(
+      135deg,
+      var(--primary),
+      var(--secondary));
+
+      color:white;
+      font-weight:600;
+
+      transition:0.3s;
+
+    }
+
+    .btn:hover{
+      transform:translateY(-4px);
+    }
+
+    /* =====================================
        CARDS
-    ========================== */
+    ====================================== */
 
     .grid{
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 25px;
+
+      display:grid;
+
+      grid-template-columns:
+      repeat(auto-fit,minmax(260px,1fr));
+
+      gap:25px;
+
     }
 
     .card{
-      background: #1e293b;
-      padding: 30px;
-      border-radius: 18px;
-      border: 1px solid rgba(255,255,255,0.05);
-      transition: 0.3s;
+
+      background:var(--card);
+
+      border:1px solid var(--border);
+
+      backdrop-filter:blur(12px);
+
+      border-radius:22px;
+
+      padding:30px;
+
+      box-shadow:var(--shadow);
+
+      transition:0.4s;
+
     }
 
     .card:hover{
-      transform: translateY(-8px);
-      border-color: #38bdf8;
+      transform:translateY(-8px);
+    }
+
+    .card i{
+      font-size:2rem;
+      color:var(--primary);
+      margin-bottom:18px;
     }
 
     .card h3{
-      color: #38bdf8;
-      margin-bottom: 15px;
-      font-size: 1.3rem;
+      margin-bottom:15px;
     }
 
     .card p{
-      color: #cbd5e1;
-      font-size: 0.95rem;
+      color:var(--text-secondary);
+      font-size:0.95rem;
     }
 
-    /* =========================
-       DESTAQUE
-    ========================== */
+    /* =====================================
+       TIMELINE
+    ====================================== */
 
-    .highlight{
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      border-radius: 20px;
-      padding: 50px;
-      text-align: center;
+    .timeline{
+      position:relative;
+      max-width:900px;
+      margin:auto;
     }
 
-    .highlight h2{
-      font-size: 2.2rem;
-      margin-bottom: 20px;
+    .timeline::before{
+
+      content:"";
+
+      position:absolute;
+      left:50%;
+
+      width:4px;
+      height:100%;
+
+      background:var(--primary);
+
+      transform:translateX(-50%);
+
     }
 
-    .highlight p{
-      max-width: 800px;
-      margin: auto;
-      color: #e2e8f0;
+    .timeline-item{
+      width:50%;
+      padding:20px 40px;
+      position:relative;
     }
 
-    /* =========================
+    .timeline-item:nth-child(odd){
+      left:0;
+      text-align:right;
+    }
+
+    .timeline-item:nth-child(even){
+      left:50%;
+    }
+
+    .timeline-content{
+
+      background:var(--card);
+      border:1px solid var(--border);
+
+      padding:25px;
+
+      border-radius:18px;
+
+      backdrop-filter:blur(10px);
+
+    }
+
+    .timeline-content h3{
+      color:var(--primary);
+      margin-bottom:10px;
+    }
+
+    /* =====================================
+       DIAGRAMA
+    ====================================== */
+
+    .diagram{
+
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+
+      gap:20px;
+
+      margin-top:50px;
+
+    }
+
+    .diagram-box{
+
+      width:220px;
+
+      background:var(--card);
+      border:1px solid var(--border);
+
+      padding:25px;
+
+      border-radius:20px;
+
+      text-align:center;
+
+      transition:0.3s;
+
+    }
+
+    .diagram-box:hover{
+      transform:scale(1.05);
+    }
+
+    .diagram-box i{
+      font-size:2rem;
+      color:var(--primary);
+      margin-bottom:15px;
+    }
+
+    /* =====================================
+       QUIZ
+    ====================================== */
+
+    .quiz-box{
+
+      max-width:700px;
+      margin:auto;
+
+      background:var(--card);
+      border:1px solid var(--border);
+
+      padding:40px;
+
+      border-radius:20px;
+
+      text-align:center;
+
+    }
+
+    .quiz-box h3{
+      margin-bottom:20px;
+    }
+
+    .quiz-box button{
+
+      margin-top:20px;
+
+      padding:12px 25px;
+
+      border:none;
+      border-radius:10px;
+
+      background:var(--primary);
+
+      color:white;
+      cursor:pointer;
+
+    }
+
+    /* =====================================
        FOOTER
-    ========================== */
+    ====================================== */
 
     footer{
-      background: #020617;
-      padding: 30px;
-      text-align: center;
-      border-top: 1px solid rgba(255,255,255,0.08);
+
+      padding:40px 20px;
+      text-align:center;
+
+      background:var(--bg-secondary);
+
+      border-top:1px solid var(--border);
+
     }
 
     footer p{
-      color: #94a3b8;
+      color:var(--text-secondary);
     }
 
-    /* =========================
-       RESPONSIVIDADE
-    ========================== */
+    /* =====================================
+       ANIMATIONS
+    ====================================== */
 
-    @media(max-width: 768px){
+    @keyframes fadeUp{
 
-      .hero h1{
-        font-size: 2.5rem;
+      from{
+        opacity:0;
+        transform:translateY(40px);
       }
 
-      .hero p{
-        font-size: 1rem;
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(60px);
+      transition:1s ease;
+    }
+
+    .reveal.active{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    /* =====================================
+       RESPONSIVIDADE
+    ====================================== */
+
+    @media(max-width:900px){
+
+      .timeline::before{
+        left:20px;
+      }
+
+      .timeline-item{
+
+        width:100%;
+        padding-left:60px;
+
+      }
+
+      .timeline-item:nth-child(odd),
+      .timeline-item:nth-child(even){
+
+        left:0;
+        text-align:left;
+
+      }
+
+    }
+
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:2.5rem;
+      }
+
+      .nav-links{
+
+        position:absolute;
+        top:80px;
+        right:0;
+
+        width:100%;
+
+        background:var(--bg-secondary);
+
+        flex-direction:column;
+        align-items:center;
+
+        padding:30px;
+
+        display:none;
+
+      }
+
+      .nav-links.active{
+        display:flex;
+      }
+
+      .menu-toggle{
+        display:block;
+      }
+
+    }
+
+    @media(max-width:480px){
+
+      .hero h1{
+        font-size:2rem;
       }
 
       .section-title h2{
-        font-size: 2rem;
+        font-size:2rem;
       }
 
-      .highlight{
-        padding: 30px;
+      .btn{
+        width:100%;
       }
 
     }
 
   </style>
 </head>
-
 <body>
 
-  <!-- =====================================================
-       HERO SECTION
-  ====================================================== -->
+  <!-- =====================================
+       NAVBAR
+  ====================================== -->
 
-  <header>
+  <nav class="navbar">
 
-    <div class="hero">
+    <div class="container nav-content">
 
-      <span>CURSO TÉCNICO EM INFORMÁTICA</span>
+      <div class="logo">
+        <i class="fa-solid fa-microchip"></i>
+        ArquiteturaTech
+      </div>
+
+      <ul class="nav-links" id="navLinks">
+
+        <li><a href="#conceitos">Conceitos</a></li>
+        <li><a href="#timeline">Evolução</a></li>
+        <li><a href="#diagrama">Diagrama</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+
+      </ul>
+
+      <div style="display:flex; gap:10px; align-items:center;">
+
+        <button class="theme-btn" id="themeToggle">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <div class="menu-toggle" id="menuToggle">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+
+      </div>
+
+    </div>
+
+  </nav>
+
+  <!-- =====================================
+       HERO
+  ====================================== -->
+
+  <header class="hero">
+
+    <div class="hero-content">
+
+      <span>Curso Técnico em Informática</span>
 
       <h1>
-        Principais Conceitos Sobre
         Arquitetura de Computadores
       </h1>
 
       <p>
-        Entenda como os computadores funcionam internamente,
-        conhecendo seus componentes, organização e processamento
-        de dados.
+        Aprenda como os computadores funcionam internamente,
+        entendendo hardware, memória, processamento e evolução tecnológica.
       </p>
 
-      <a href="#conteudo" class="btn">
-        Explorar Conteúdo
+      <a href="#conceitos" class="btn">
+        Iniciar Estudos
       </a>
 
     </div>
 
   </header>
 
-  <!-- =====================================================
-       CONTEÚDO PRINCIPAL
-  ====================================================== -->
+  <!-- =====================================
+       CONCEITOS
+  ====================================== -->
 
-  <main id="conteudo">
+  <section id="conceitos">
 
-    <!-- =====================
-         INTRODUÇÃO
-    ====================== -->
+    <div class="container">
 
-    <section>
+      <div class="section-title reveal">
 
-      <div class="container">
+        <h2>Componentes Fundamentais</h2>
 
-        <div class="section-title">
-          <h2>O Que é Arquitetura de Computadores?</h2>
+        <p>
+          Principais elementos responsáveis pelo funcionamento do computador.
+        </p>
 
+      </div>
+
+      <div class="grid">
+
+        <article class="card reveal">
+          <i class="fa-solid fa-microchip"></i>
+          <h3>CPU</h3>
           <p>
-            Área da computação responsável pela estrutura,
-            funcionamento e organização dos computadores.
+            A Unidade Central de Processamento executa instruções e realiza cálculos lógicos.
           </p>
+        </article>
+
+        <article class="card reveal">
+          <i class="fa-solid fa-memory"></i>
+          <h3>Memória RAM</h3>
+          <p>
+            Responsável pelo armazenamento temporário dos dados utilizados pelos programas.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <i class="fa-solid fa-hard-drive"></i>
+          <h3>SSD e HD</h3>
+          <p>
+            Armazenam permanentemente arquivos, sistemas operacionais e aplicativos.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <i class="fa-solid fa-server"></i>
+          <h3>Placa-Mãe</h3>
+          <p>
+            Interliga todos os componentes internos do computador.
+          </p>
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =====================================
+       TIMELINE
+  ====================================== -->
+
+  <section id="timeline">
+
+    <div class="container">
+
+      <div class="section-title reveal">
+
+        <h2>Evolução da Computação</h2>
+
+        <p>
+          Linha histórica da evolução dos computadores.
+        </p>
+
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item reveal">
+
+          <div class="timeline-content">
+            <h3>1946 - ENIAC</h3>
+            <p>
+              Primeiro computador eletrônico de grande escala.
+            </p>
+          </div>
+
         </div>
 
-        <div class="highlight">
+        <div class="timeline-item reveal">
 
-          <h2>Arquitetura + Organização + Hardware</h2>
+          <div class="timeline-content">
+            <h3>1971 - Intel 4004</h3>
+            <p>
+              Primeiro microprocessador comercial.
+            </p>
+          </div>
 
-          <p>
-            A arquitetura de computadores define como os componentes
-            trabalham juntos para executar instruções, processar dados
-            e permitir o funcionamento dos sistemas computacionais
-            modernos.
-          </p>
+        </div>
+
+        <div class="timeline-item reveal">
+
+          <div class="timeline-content">
+            <h3>1980 - PCs</h3>
+            <p>
+              Popularização dos computadores pessoais.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="timeline-item reveal">
+
+          <div class="timeline-content">
+            <h3>Atualidade - IA</h3>
+            <p>
+              Computação avançada baseada em inteligência artificial.
+            </p>
+          </div>
 
         </div>
 
       </div>
 
-    </section>
+    </div>
 
-    <!-- =====================
-         PRINCIPAIS CONCEITOS
-    ====================== -->
+  </section>
 
-    <section>
+  <!-- =====================================
+       DIAGRAMA
+  ====================================== -->
 
-      <div class="container">
+  <section id="diagrama">
 
-        <div class="section-title">
-          <h2>Principais Conceitos</h2>
+    <div class="container">
 
-          <p>
-            Componentes essenciais presentes em um sistema computacional.
-          </p>
+      <div class="section-title reveal">
+
+        <h2>Fluxo Interno do Computador</h2>
+
+        <p>
+          Representação simplificada do processamento de dados.
+        </p>
+
+      </div>
+
+      <div class="diagram">
+
+        <div class="diagram-box reveal">
+          <i class="fa-solid fa-keyboard"></i>
+          <h3>Entrada</h3>
+          <p>Usuário envia dados</p>
         </div>
 
-        <div class="grid">
+        <div class="diagram-box reveal">
+          <i class="fa-solid fa-microchip"></i>
+          <h3>CPU</h3>
+          <p>Processamento</p>
+        </div>
 
-          <!-- CARD -->
-          <article class="card">
+        <div class="diagram-box reveal">
+          <i class="fa-solid fa-memory"></i>
+          <h3>RAM</h3>
+          <p>Memória temporária</p>
+        </div>
 
-            <h3>CPU - Processador</h3>
-
-            <p>
-              Considerado o cérebro do computador. Responsável
-              pela execução de instruções, cálculos lógicos
-              e processamento de dados.
-            </p>
-
-          </article>
-
-          <!-- CARD -->
-          <article class="card">
-
-            <h3>Memória RAM</h3>
-
-            <p>
-              Memória temporária utilizada para armazenar dados
-              e programas em execução. Quanto maior a RAM,
-              maior a capacidade multitarefa.
-            </p>
-
-          </article>
-
-          <!-- CARD -->
-          <article class="card">
-
-            <h3>Armazenamento</h3>
-
-            <p>
-              Responsável por guardar arquivos e sistemas.
-              Pode ser HD ou SSD, sendo o SSD mais rápido
-              e eficiente.
-            </p>
-
-          </article>
-
-          <!-- CARD -->
-          <article class="card">
-
-            <h3>Placa-Mãe</h3>
-
-            <p>
-              Componente principal que conecta todos os dispositivos
-              do computador, permitindo comunicação entre eles.
-            </p>
-
-          </article>
-
-          <!-- CARD -->
-          <article class="card">
-
-            <h3>Barramentos</h3>
-
-            <p>
-              Canais responsáveis pela transferência de dados
-              entre processador, memória e periféricos.
-            </p>
-
-          </article>
-
-          <!-- CARD -->
-          <article class="card">
-
-            <h3>Dispositivos de Entrada e Saída</h3>
-
-            <p>
-              Equipamentos que permitem interação com o sistema,
-              como teclado, mouse, monitor e impressora.
-            </p>
-
-          </article>
-
+        <div class="diagram-box reveal">
+          <i class="fa-solid fa-display"></i>
+          <h3>Saída</h3>
+          <p>Resultado final</p>
         </div>
 
       </div>
 
-    </section>
+    </div>
 
-    <!-- =====================
-         MODELOS
-    ====================== -->
+  </section>
 
-    <section>
+  <!-- =====================================
+       QUIZ
+  ====================================== -->
 
-      <div class="container">
+  <section id="quiz">
 
-        <div class="section-title">
+    <div class="container">
 
-          <h2>Modelo de Von Neumann</h2>
+      <div class="section-title reveal">
 
-          <p>
-            Base da maioria dos computadores modernos.
-          </p>
+        <h2>Quiz Educacional</h2>
 
-        </div>
-
-        <div class="grid">
-
-          <article class="card">
-
-            <h3>Memória Compartilhada</h3>
-
-            <p>
-              Dados e instruções utilizam a mesma memória,
-              facilitando o processamento computacional.
-            </p>
-
-          </article>
-
-          <article class="card">
-
-            <h3>Execução Sequencial</h3>
-
-            <p>
-              O processador executa instruções uma após a outra,
-              seguindo um fluxo lógico.
-            </p>
-
-          </article>
-
-          <article class="card">
-
-            <h3>Controle Central</h3>
-
-            <p>
-              A unidade de controle coordena todas as operações
-              internas do computador.
-            </p>
-
-          </article>
-
-        </div>
+        <p>
+          Teste seus conhecimentos.
+        </p>
 
       </div>
 
-    </section>
+      <div class="quiz-box reveal">
 
-  </main>
+        <h3>
+          Qual componente é considerado o cérebro do computador?
+        </h3>
 
-  <!-- =====================================================
+        <label>
+          <input type="radio" name="quiz" value="errado">
+          Memória RAM
+        </label>
+
+        <br><br>
+
+        <label>
+          <input type="radio" name="quiz" value="correto">
+          CPU
+        </label>
+
+        <br><br>
+
+        <label>
+          <input type="radio" name="quiz" value="errado">
+          SSD
+        </label>
+
+        <br>
+
+        <button onclick="checkQuiz()">
+          Verificar Resposta
+        </button>
+
+        <p id="quizResult" style="margin-top:20px;"></p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =====================================
        FOOTER
-  ====================================================== -->
+  ====================================== -->
 
   <footer>
 
@@ -478,5 +914,126 @@ Tecnologias:
 
   </footer>
 
+  <!-- =====================================
+       JAVASCRIPT
+  ====================================== -->
+
+  <script>
+
+    // =====================================
+    // MENU MOBILE
+    // =====================================
+
+    const menuToggle =
+    document.getElementById('menuToggle');
+
+    const navLinks =
+    document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // =====================================
+    // DARK / LIGHT MODE
+    // =====================================
+
+    const themeToggle =
+    document.getElementById('themeToggle');
+
+    // Salva preferência
+
+    if(localStorage.getItem('theme') === 'light'){
+      document.body.classList.add('light-mode');
+    }
+
+    themeToggle.addEventListener('click', () => {
+
+      document.body.classList.toggle('light-mode');
+
+      if(document.body.classList.contains('light-mode')){
+
+        localStorage.setItem('theme', 'light');
+
+      }else{
+
+        localStorage.setItem('theme', 'dark');
+
+      }
+
+    });
+
+    // =====================================
+    // ANIMAÇÕES AO ROLAR
+    // =====================================
+
+    const reveals =
+    document.querySelectorAll('.reveal');
+
+    function revealOnScroll(){
+
+      reveals.forEach(element => {
+
+        const windowHeight =
+        window.innerHeight;
+
+        const revealTop =
+        element.getBoundingClientRect().top;
+
+        const revealPoint = 100;
+
+        if(revealTop < windowHeight - revealPoint){
+          element.classList.add('active');
+        }
+
+      });
+
+    }
+
+    window.addEventListener(
+      'scroll',
+      revealOnScroll
+    );
+
+    revealOnScroll();
+
+    // =====================================
+    // QUIZ
+    // =====================================
+
+    function checkQuiz(){
+
+      const answer =
+      document.querySelector('input[name="quiz"]:checked');
+
+      const result =
+      document.getElementById('quizResult');
+
+      if(!answer){
+
+        result.innerHTML =
+        'Selecione uma alternativa.';
+
+        return;
+
+      }
+
+      if(answer.value === 'correto'){
+
+        result.innerHTML =
+        'Resposta correta. A CPU é o cérebro do computador.';
+
+      }else{
+
+        result.innerHTML =
+        'Resposta incorreta. Tente novamente.';
+
+      }
+
+    }
+
+  </script>
+
 </body>
 </html>
+```
